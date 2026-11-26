@@ -1,0 +1,25 @@
+[project]
+name = "openagent-demo"
+version = "0.1.0"
+description = "Technical demo of OpenAgent (the-open-agent/openagent): provisions one agent inside a self-hosted instance and exercises every pillar — RAG knowledge base, autonomous tool loop, on-demand skills, MCP tools, the OpenAI-compatible endpoint, guardrails, and the usage/audit tables — entirely over the REST API."
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",        # REST + SSE (the agent loop streams over text/event-stream)
+    "openai>=1.40",       # act 5: talk to the agent as a drop-in OpenAI endpoint
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Act 4 runs a small MCP server (StreamableHTTP) holding Meridian's private shipment
+# data, so the agent has a tool whose answers cannot come from the model's weights.
+mcp = ["mcp>=1.2"]
+
+[project.scripts]
+openagent-demo = "openagent_demo.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["openagent_demo"]

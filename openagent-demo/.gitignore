@@ -1,0 +1,7 @@
+.env
+.venv/
+.openagent-demo/
+__pycache__/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/

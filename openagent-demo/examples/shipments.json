@@ -1,0 +1,96 @@
+{
+  "_comment": "Live shipment state served by the bundled MCP server. Deliberately NOT in the knowledge base — the agent can only get this by calling an MCP tool.",
+  "shipments": [
+    {
+      "tracking_id": "MRD-40118",
+      "service_code": "MX1",
+      "region": "emea",
+      "lane": "HUB-LHR → Milan",
+      "status": "held",
+      "eta": "2026-07-27T09:15:00Z",
+      "hours_late": 31,
+      "incident_code": "INC-11",
+      "replans": 1,
+      "freight_charge_usd": 2480,
+      "consignee": "Bellandi Componenti SpA"
+    },
+    {
+      "tracking_id": "MRD-40233",
+      "service_code": "MX2",
+      "region": "apac",
+      "lane": "HUB-SIN → HUB-ICN",
+      "status": "in_transit",
+      "eta": "2026-07-27T22:40:00Z",
+      "hours_late": 6,
+      "incident_code": "INC-32",
+      "replans": 0,
+      "freight_charge_usd": 910,
+      "consignee": "Hanmi Precision Ltd"
+    },
+    {
+      "tracking_id": "MRD-40279",
+      "service_code": "MX1",
+      "region": "amer",
+      "lane": "HUB-ORD → HUB-GDL",
+      "status": "in_transit",
+      "eta": "2026-07-27T14:05:00Z",
+      "hours_late": 14,
+      "incident_code": "INC-21",
+      "replans": 2,
+      "freight_charge_usd": 1760,
+      "consignee": "Cortez Automotriz SA"
+    },
+    {
+      "tracking_id": "MRD-40301",
+      "service_code": "MSF",
+      "region": "emea",
+      "lane": "HUB-AMS → Warsaw",
+      "status": "in_transit",
+      "eta": "2026-07-29T11:00:00Z",
+      "hours_late": 0,
+      "incident_code": "",
+      "replans": 0,
+      "freight_charge_usd": 340,
+      "consignee": "Wisniewski Logistyka"
+    },
+    {
+      "tracking_id": "MRD-40355",
+      "service_code": "MBK",
+      "region": "apac",
+      "lane": "HUB-SIN → Jakarta",
+      "status": "at_port",
+      "eta": "2026-08-02T06:00:00Z",
+      "hours_late": 3,
+      "incident_code": "INC-32",
+      "replans": 0,
+      "freight_charge_usd": 5120,
+      "consignee": "PT Nusantara Bahan"
+    },
+    {
+      "tracking_id": "MRD-40402",
+      "service_code": "MX1",
+      "region": "amer",
+      "lane": "HUB-ORD → Denver",
+      "status": "delivered",
+      "eta": "2026-07-26T08:30:00Z",
+      "hours_late": 0,
+      "incident_code": "",
+      "replans": 0,
+      "freight_charge_usd": 620,
+      "consignee": "Rockridge Instruments Inc"
+    },
+    {
+      "tracking_id": "MRD-40447",
+      "service_code": "MX2",
+      "region": "emea",
+      "lane": "HUB-LHR → Lisbon",
+      "status": "held",
+      "eta": "2026-07-28T16:20:00Z",
+      "hours_late": 26,
+      "incident_code": "INC-41",
+      "replans": 1,
+      "freight_charge_usd": 1180,
+      "consignee": "Almeida Ferramentas Lda"
+    }
+  ]
+}
