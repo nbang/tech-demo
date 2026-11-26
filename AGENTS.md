@@ -17,8 +17,10 @@ project folder at a time.**
 | `text2sparql-v1/`, `text2sparql-v2/` | NL→SPARQL over RDF, ontology-RAG | Python, rdflib | `.venv/bin/text2sparql` |
 | `ocr-bench/` | OCR / doc-parsing benchmark (OmniDocBench) | Python, httpx | `.venv/bin/ocr-bench` |
 | `stt-bench/` | Multilingual (en/vi/zh) ASR benchmark | Python, jiwer, MLX | `.venv/bin/stt-bench` |
+| `bench-free-endpoint/` | Quality + latency benchmark of free NVIDIA NIM preview models vs gemma-4-31b-it | Python, httpx | `.venv/bin/bench-free` |
 | `skill-audit/` | Security/quality audit of Agent Skill zips | Python, FastAPI, pytest | `.venv/bin/skill-audit` |
 | `purifier-dashboard/` | Live Xiaomi purifier page: LAN poller → Cloudflare Worker + D1 | Python poller, TS Worker, wrangler | `worker/: npm run dev` / `npm run typecheck` |
+| `paper-generator/` | Research-paper generator web app on PaperOrchestra: multi-model, gated HITL, figure/paper benchmarks. **Has its own `AGENTS.md` and task briefs, read them first** | Python (FastAPI, engine), Vue 3 + Cloudflare Worker, Azure (Bicep/azd), GitHub Actions | `make check` / `web: npm run dev` |
 | `openagent-demo/` | OpenAgent REST API walkthrough | Python, httpx | `.venv/bin/openagent-demo` |
 | `golang-adk/nl2query-graph/` | ADK-Go v2 NL→SQL/SPARQL agent | Go | `go run .` / `go test ./...` |
 | `langchain4j-agentic-demo/` | LangChain4j agentic patterns | Java, Maven | `mvn …` |
@@ -30,15 +32,16 @@ project folder at a time.**
 | `.claude/skills/srt-translate-vi/` | Skill: translate .srt → Vietnamese | Python | `SKILL.md` |
 | `zz-archive/` | Finished/abandoned demos, read-only | mixed | its README |
 
-`gemma-agentic/` is an empty placeholder. Ask before putting anything in it.
-
 ## Working rules
 
 ### Scope
 - Stay inside the project folder you were assigned or that the task names. Don't
   refactor, reformat, or "fix" other projects along the way.
 - Don't add repo-wide tooling (root `package.json`, root `pyproject.toml`,
-  workspace files, pre-commit, CI) unless asked.
+  workspace files, pre-commit, CI) unless asked. One approved exception:
+  `.github/workflows/paper-generator.yml`, a GitHub Actions workflow path-filtered
+  to `paper-generator/**`. Keep any future per-project workflow path-filtered the
+  same way, and don't add workflows that run for the whole repo.
 - `text2sparql-v1` and `-v2` are deliberate snapshots of the same package.
   Change only the version the task names. Don't sync the two.
 - `zz-archive/` holds finished or abandoned demos. Don't edit, update, or
