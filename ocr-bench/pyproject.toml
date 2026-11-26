@@ -1,0 +1,45 @@
+[project]
+name = "ocr-bench"
+version = "0.1.0"
+description = "Open-source OCR / document-parsing benchmark. Scores DeepSeek-OCR-2, GLM-OCR, PaddleOCR-VL, MinerU2.5, dots.ocr, olmOCR-2, HunyuanOCR and Qwen3-VL against OmniDocBench ground truth with text edit distance, table TEDS, formula similarity and reading order — plus local CPU engines (PaddleOCR PP-StructureV3, RapidOCR, Tesseract) for a no-GPU baseline."
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",         # talks to every OpenAI-compatible /v1 endpoint + fetches samples
+    "pillow>=10.0",        # image load, base64 encode, drawing grounding boxes
+    "python-dotenv>=1.0",
+    "rapidfuzz>=3.9",      # Levenshtein for text/formula edit distance and TEDS cell renames
+    "apted>=1.0.3",        # tree edit distance — the T in TEDS
+]
+
+[project.optional-dependencies]
+# The secondary PDF pipeline (`ocr-bench pdf2md`): read a PDF's own text layer locally and
+# send only the pages that lack one to a model. Not needed to run the benchmark.
+pdf = [
+    "pdf-inspector>=0.2.6",  # Rust text-layer reader + markdown converter (firecrawl)
+    "pypdfium2>=4.30",       # rasterize the pages that have no text layer
+]
+# Local CPU engines. Each is independent — install only the ones you want to score.
+# paddleocr pulls in paddlepaddle (~1GB); rapidocr is onnxruntime only (~50MB);
+# pytesseract needs the `tesseract` binary on PATH (brew install tesseract).
+local = ["rapidocr>=2.0", "onnxruntime>=1.17"]
+paddle = ["paddleocr>=3.0", "paddlepaddle>=3.0"]
+tesseract = ["pytesseract>=0.3.10"]
+# MinerU2.5 isn't a single-prompt model — it runs a layout pass then a recognition pass,
+# orchestrated client-side by opendatalab's helper against an OpenAI-compatible server.
+mineru = ["mineru-vl-utils>=0.1"]
+# The *-mlx engines on Apple Silicon. mlx-vlm 0.8.0 is the first release with the
+# unlimited_ocr model (it pulls in transformers 5 and mlx). mineru-vl-utils drives
+# MinerU's two passes; its own [mlx] extra pins mlx-vlm<0.8, so only the base package.
+mlx = ["mlx-vlm>=0.8.0", "mineru-vl-utils>=2.0.9"]
+# Drag-and-drop comparison UI.
+ui = ["gradio>=6.0"]     # v6 renamed the textbox copy button (show_copy_button → buttons=["copy"])
+
+[project.scripts]
+ocr-bench = "ocr_bench.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ocr_bench", "ocr_bench.backends"]
